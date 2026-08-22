@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.46.1.21595",
+      "templateHash": "2176200551509439903"
+    }
+  },
+  "variables": {
+    "nsgName": "gp-nsg",
+    "any": "*",
+    "sshRuleName": "in-allow-ssh-admin",
+    "sshRulePriority": 400,
+    "SshPort": "22",
+    "svcTagInternet": "Internet",
+    "httpDestIp": "10.0.0.4",
+    "httpPort": "80",
+    "HttpRuleName": "in-allow-http-from-internet-to-10-0-0-4",
+    "httpRulePriority": 410
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2025-07-01",
+      "name": "[variables('nsgName')]",
+      "location": "[resourceGroup().location]",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "[variables('sshRuleName')]",
+            "properties": {
+              "description": "Allow SSH for admin access",
+              "protocol": "Tcp",
+              "sourcePortRange": "[variables('any')]",
+              "destinationPortRange": "[variables('SshPort')]",
+              "sourceAddressPrefix": "[variables('any')]",
+              "destinationAddressPrefix": "[variables('any')]",
+              "access": "Allow",
+              "priority": "[variables('sshRulePriority')]",
+              "direction": "Inbound"
+            }
+          },
+          {
+            "name": "[variables('HttpRuleName')]",
+            "properties": {
+              "description": "Allow HTTP from the internet service tag to 10.0.0.4",
+              "protocol": "Tcp",
+              "sourcePortRange": "[variables('any')]",
+              "destinationPortRange": "[variables('httpPort')]",
+              "sourceAddressPrefix": "[variables('svcTagInternet')]",
+              "destinationAddressPrefix": "[variables('httpDestIp')]",
+              "access": "Allow",
+              "priority": "[variables('httpRulePriority')]",
+              "direction": "Inbound"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

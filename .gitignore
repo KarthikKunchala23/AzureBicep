@@ -1,0 +1,33 @@
+# Bicep generated files
+*.bicep.lock
+
+# Azure CLI
+.azure/
+
+# Secrets / credentials
+.env
+.env.*
+*.secret
+*.secrets
+*.key
+*.pem
+*.pfx
+*.p12
+
+# Local IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*~
+
+# Terraform (if used in the same repository)
+.terraform/
+*.tfstate
+*.tfstate.*
